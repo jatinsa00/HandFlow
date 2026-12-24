@@ -1,0 +1,76 @@
+{
+  "name": "handflow",
+  "productName": "HandFlow",
+  "version": "1.0.0",
+  "author": "Jatin Saini",
+  "description": "HandFlow — Free, local hand-controlled interactive AI diagrams, air-strings, and desktop control. Founded by Jatin Saini.",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "scripts": {
+    "start": "electron .",
+    "test": "node electron/test-map.mjs",
+    "setup:win": "powershell -ExecutionPolicy Bypass -File install.ps1",
+    "setup:unix": "bash install.sh",
+    "setup": "node -e \"import('node:child_process').then(({spawnSync})=>{const cmd=process.platform==='win32'?['powershell',['-ExecutionPolicy','Bypass','-File','install.ps1']]:['bash',['install.sh']];process.exit(spawnSync(cmd[0],cmd[1],{stdio:'inherit'}).status??1);})\"",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.handflow.desktop",
+    "productName": "HandFlow",
+    "artifactName": "HandFlow-Setup-${version}.${ext}",
+    "compression": "normal",
+    "asar": false,
+    "files": [
+      "electron/**",
+      "public/**",
+      "vendor/**",
+      "server.mjs",
+      "install.ps1",
+      "package.json",
+      "LICENSE.txt",
+      "PRIVACY.md",
+      "SECURITY.md"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": "dmg",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Hand tracking needs the camera.",
+        "NSMicrophoneUsageDescription": "Claps are heard through the microphone."
+      }
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "HandFlow",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": "AppImage"
+    }
+  }
+}

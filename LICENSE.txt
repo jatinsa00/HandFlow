@@ -1,0 +1,26 @@
+AI interactive interface
+A rough demo from the video.
+
+Copyright Volvex AI. Free to use and modify for personal projects.
+
+This covers server.mjs, go, and everything in the public/ folder.
+
+
+Third party files in vendor/
+
+The files in vendor/ are not Volvex AI's work. They come from Google's MediaPipe
+and are shipped unchanged so hand tracking works without an internet connection.
+
+  vendor/vision_bundle.mjs
+  vendor/wasm/vision_wasm_internal.js
+  vendor/wasm/vision_wasm_internal.wasm
+    From the npm package @mediapipe/tasks-vision, version 1.2.3.
+    Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+
+  vendor/hand_landmarker.task
+    The MediaPipe Hand Landmarker model (float16, version 1).
+    Copyright Google LLC. Licensed under the Apache License, Version 2.0,
+    as stated on its model card.
+
+The full Apache License 2.0 text is in vendor/LICENSE-APACHE-2.0.txt.
+You may also read it at http://www.apache.org/licenses/LICENSE-2.0
